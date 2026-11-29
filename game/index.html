@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contraption Yard — build wild machines, let gravity judge them</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #22303c;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding: 8px 10px; background: rgba(20, 28, 36, 0.88); color: #eaf2f8;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+  #toolbar .brand { font-weight: 800; letter-spacing: 0.5px; margin-right: 6px; white-space: nowrap; }
+  #toolbar .brand span { color: #f1c40f; }
+  #toolbar button, #toolbar select {
+    font: inherit; font-size: 14px; color: #eaf2f8; background: #33475a;
+    border: 1px solid #4a6178; border-radius: 6px; padding: 6px 9px; cursor: pointer;
+  }
+  #toolbar button:hover, #toolbar select:hover { background: #41586e; }
+  #toolbar button.active { background: #f1c40f; color: #22303c; border-color: #f1c40f; font-weight: 700; }
+  #toolbar button b { color: #f1c40f; margin-right: 2px; }
+  #toolbar button.active b { color: #22303c; }
+  #toolbar select { background: #22303c; }
+  #toolbar .sep { width: 1px; height: 24px; background: #4a6178; margin: 0 2px; }
+  #hud {
+    position: fixed; left: 10px; bottom: 10px; z-index: 10; max-width: 640px;
+    background: rgba(20, 28, 36, 0.82); color: #eaf2f8; border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; line-height: 1.45;
+  }
+  #hud .row { display: flex; gap: 18px; margin-top: 2px; color: #b9c9d6; font-size: 13px; }
+  #hud b { color: #f1c40f; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Contraption Yard: build machines from beams, wheels, ropes and motors, then run them under gravity"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="toolbar" role="toolbar" aria-label="Build tools">
+  <div class="brand">⚙️ CONTRAPTION <span>YARD</span></div>
+  <select id="challengeSel" aria-label="Challenge"></select>
+  <div class="sep"></div>
+  <!-- tool buttons are added here by src/main.js -->
+  <div class="sep"></div>
+  <button type="button" id="playBtn" title="Run or pause the simulation (Space)">▶ Run</button>
+  <button type="button" id="resetBtn" title="Rebuild this challenge from scratch (R)">↺ Reset</button>
+  <button type="button" id="soundBtn" title="Toggle sound">🔊 Sound on</button>
+</div>
+<div id="hud">
+  <div id="objective">Pick a challenge above, then click to start building.</div>
+  <div class="row"><span id="partsCount">Parts: 0</span><span id="timer">Paused — build!</span></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
