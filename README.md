@@ -1,6 +1,8 @@
 # Contraption Yard
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-FFD700)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
+[![make.fun bounty](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
+[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/shincanx/contraption-yard/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
+[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/shincanx/contraption-yard/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
 
 A physics sandbox game for the [make.fun bounty "Make the best physics sandbox game"](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300).
 
